@@ -33,6 +33,10 @@ object GoogleAuthHelper {
         onUnauthenticated: () -> Unit,
         scope: CoroutineScope,
     ) {
+        if (com.google.firebase.FirebaseApp.getApps(context).isEmpty()) {
+            onUnauthenticated()
+            return
+        }
         if (Firebase.auth.currentUser != null) {
             onAuthSuccess()
             return
@@ -40,6 +44,9 @@ object GoogleAuthHelper {
         val clientId = try {
             context.getString(R.string.default_web_client_id)
         } catch (_: Exception) {
+            ""
+        }
+        if (clientId.isBlank()) {
             onUnauthenticated()
             return
         }
@@ -78,10 +85,21 @@ object GoogleAuthHelper {
         scope: CoroutineScope,
         onAuthCancelled: () -> Unit = {},
     ) {
+        if (com.google.firebase.FirebaseApp.getApps(context).isEmpty()) {
+            onAuthError(
+                "Firebase is not configured in this build. Add app/google-services.json for com.aistudio.buftroutine.xkpwqm (or set GOOGLE_SERVICES_JSON in GitHub Secrets) and rebuild."
+            )
+            return
+        }
         val clientId = try {
             context.getString(R.string.default_web_client_id)
         } catch (_: Exception) {
-            onAuthError("Google Sign-In configuration missing: default_web_client_id not found.")
+            ""
+        }
+        if (clientId.isBlank()) {
+            onAuthError(
+                "Google Sign-In configuration missing: default_web_client_id is empty. Add app/google-services.json for com.aistudio.buftroutine.xkpwqm and rebuild."
+            )
             return
         }
         val activity = context as? Activity

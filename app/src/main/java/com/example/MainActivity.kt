@@ -44,6 +44,15 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun AppNavigation() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val firebaseReady = remember(context) {
+        com.google.firebase.FirebaseApp.getApps(context).isNotEmpty()
+    }
+    if (!firebaseReady) {
+        AuthScreen(onAuthSuccess = {})
+        return
+    }
+
     var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
 
     DisposableEffect(Unit) {
