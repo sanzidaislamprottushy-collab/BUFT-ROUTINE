@@ -1,0 +1,6 @@
+{
+  "name": "BUFT Routine",
+  "description": "Smart BUFT class routine manager with Google Calendar sync, recurring ICS export, live class countdown, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

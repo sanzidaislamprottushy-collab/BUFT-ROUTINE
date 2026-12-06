@@ -1,0 +1,181 @@
+{
+  "entities": {
+    "RoutineSettings": {
+      "title": "RoutineSettings",
+      "description": "User-level BUFT routine configuration, student metadata, recurrence bounds, and default class reminder settings.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "studentName": {
+          "type": "string",
+          "description": "Student full name displayed on the routine header."
+        },
+        "studentId": {
+          "type": "string",
+          "description": "University student ID."
+        },
+        "sessionName": {
+          "type": "string",
+          "description": "Academic semester or session name."
+        },
+        "program": {
+          "type": "string",
+          "description": "Academic program code (e.g., AMM)."
+        },
+        "reminderMinutes": {
+          "type": "integer",
+          "description": "Minutes before class start for reminders and VALARM entries."
+        },
+        "recurrenceStartDate": {
+          "type": "string",
+          "description": "ISO-8601 start date (YYYY-MM-DD) for recurring calendar export."
+        },
+        "recurrenceEndDate": {
+          "type": "string",
+          "description": "ISO-8601 end date (YYYY-MM-DD) for weekly recurrence UNTIL."
+        },
+        "timezoneId": {
+          "type": "string",
+          "description": "IANA timezone ID (Asia/Dhaka)."
+        },
+        "seededDefault": {
+          "type": "boolean",
+          "description": "Whether the initial Fall-262 BUFT routine has been seeded."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on mutation."
+        }
+      },
+      "required": [
+        "userId",
+        "studentName",
+        "studentId",
+        "sessionName",
+        "program",
+        "reminderMinutes",
+        "recurrenceStartDate",
+        "recurrenceEndDate",
+        "timezoneId",
+        "seededDefault",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClassSession": {
+      "title": "ClassSession",
+      "description": "A single weekly recurring class slot in the user's BUFT timetable.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "courseCode": {
+          "type": "string",
+          "description": "Course code (e.g., AMM07233101)."
+        },
+        "courseTitle": {
+          "type": "string",
+          "description": "Course title."
+        },
+        "teacherInitials": {
+          "type": "string",
+          "description": "Teacher short code (e.g., RIM)."
+        },
+        "teacherName": {
+          "type": "string",
+          "description": "Teacher full name."
+        },
+        "teacherPhone": {
+          "type": "string",
+          "description": "Teacher phone number."
+        },
+        "teacherEmail": {
+          "type": "string",
+          "description": "Teacher email address."
+        },
+        "dayOfWeek": {
+          "type": "string",
+          "enum": ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"],
+          "description": "Day of week abbreviation."
+        },
+        "startMinuteOfDay": {
+          "type": "integer",
+          "description": "Start time in minutes since midnight (0-1439)."
+        },
+        "endMinuteOfDay": {
+          "type": "integer",
+          "description": "End time in minutes since midnight (1-1440)."
+        },
+        "room": {
+          "type": "string",
+          "description": "Classroom or lab number."
+        },
+        "section": {
+          "type": "string",
+          "description": "Course section identifier."
+        },
+        "program": {
+          "type": "string",
+          "description": "Program code."
+        },
+        "colorIndex": {
+          "type": "integer",
+          "description": "Palette index (0-11) for course color coding."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on mutation."
+        }
+      },
+      "required": [
+        "userId",
+        "courseCode",
+        "courseTitle",
+        "teacherInitials",
+        "teacherName",
+        "teacherPhone",
+        "teacherEmail",
+        "dayOfWeek",
+        "startMinuteOfDay",
+        "endMinuteOfDay",
+        "room",
+        "section",
+        "program",
+        "colorIndex",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/RoutineSettings"
+      },
+      "description": "User-scoped routine configuration and reminder preferences."
+    },
+    "/users/{userId}/class_sessions/{sessionId}": {
+      "schema": {
+        "$ref": "#/entities/ClassSession"
+      },
+      "description": "User-scoped weekly class timetable slots."
+    }
+  }
+}
